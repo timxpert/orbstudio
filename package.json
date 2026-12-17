@@ -1,0 +1,22 @@
+{
+  "name": "orb-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p .",
+    "test": "tsx tests/audio.test.ts",
+    "test:e2e": "node build.mjs && node tests/e2e/make-page.mjs && echo \"serve tests/e2e on :8765, then: node tests/e2e/run.mjs\""
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "mediabunny": "1.66.8",
+    "@mediabunny/aac-encoder": "1.66.8"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "playwright": "^1.50.0"
+  }
+}

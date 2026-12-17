@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs=[]; p.on('pageerror', e=>errs.push(e.message));
+await p.goto('http://127.0.0.1:8765/index.html');
+await p.click('#demoBtn');
+await p.waitForFunction(() => !document.querySelector('#play').disabled, null, { timeout: 60000 });
+await p.evaluate(()=>window.__orb.player.seek(13.0));
+await p.click('#play'); await p.waitForTimeout(1200);
+await p.screenshot({ path: 'build/ui2.png' });
+console.log('errors', errs); await b.close();
